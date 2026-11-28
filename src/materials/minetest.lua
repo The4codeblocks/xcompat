@@ -80,27 +80,27 @@ local materials = {
     obsidian = "default:obsidian",
 }
 
-if minetest.registered_items["farming:bowl"] then
+if core.registered_items["farming:bowl"] then
     materials.bowl = "farming:bowl"
-elseif minetest.get_modpath("x_farming") then
+elseif core.get_modpath("x_farming") then
     materials.bowl = "x_farming:bowl"
 end
 
-if minetest.get_modpath("moreores") then
+if core.get_modpath("moreores") then
     materials.silver_ingot = "moreores:silver_ingot"
 end
 
-if minetest.get_modpath("technic") then
+if core.get_modpath("technic") then
 	materials.lead_ingot = "technic:lead_ingot"
 	materials.carbon_steel_ingot = "technic:carbon_steel_ingot"
 	materials.stainless_steel_ingot = "technic:stainless_steel_ingot"
 end
 
-if minetest.get_modpath("aloz") then
+if core.get_modpath("aloz") then
 	materials.aluminum_ingot = "aloz:aluminum_ingot"
 end
 
-if minetest.get_modpath("techage") then
+if core.get_modpath("techage") then
 	materials.aluminum_ingot = "techage:aluminum"
 end
 

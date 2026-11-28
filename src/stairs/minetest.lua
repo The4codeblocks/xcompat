@@ -12,7 +12,7 @@ local function register(name, def)
     )
 
     for _, type in pairs({"slab", "stair", "stair_inner", "stair_outer"}) do
-        minetest.register_alias(splitName[1] .. ":" .. type .. "_" .. sName, "stairs:" .. type .. "_" .. sName)
+        core.register_alias(splitName[1] .. ":" .. type .. "_" .. sName, "stairs:" .. type .. "_" .. sName)
     end
 end
 

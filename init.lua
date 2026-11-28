@@ -1,4 +1,4 @@
-local modpath = minetest.get_modpath("xcompat")
+local modpath = core.get_modpath("xcompat")
 
 xcompat = {
     modpath = modpath,
@@ -18,24 +18,24 @@ local function validate_sound(key)
     if key and xcompat.sounds[key] then
         return true
     elseif key then
-        minetest.log("warning", "attempted to call invalid sound: "..key)
+        core.log("warning", "attempted to call invalid sound: "..key)
     else
-        minetest.log("warning", "sound_def is missing a sound_api key")
+        core.log("warning", "sound_def is missing a sound_api key")
     end
     return false
 end
 
-minetest.register_on_mods_loaded(function()
-    for name, def in pairs(minetest.registered_nodes) do
+core.register_on_mods_loaded(function()
+    for name, def in pairs(core.registered_nodes) do
         if def._sound_def and validate_sound(def._sound_def.key) then
-            minetest.override_item(name, {
+            core.override_item(name, {
                 sounds = xcompat.sounds[def._sound_def.key](def._sound_def.input)
             })
         end
     end
 
-    local old_reg_node = minetest.register_node
-    function minetest.register_node(name, def)
+    local old_reg_node = core.register_node
+    function core.register_node(name, def)
         if def._sound_def and validate_sound(def._sound_def.key) then
             def.sounds = xcompat.sounds[def._sound_def.key](def._sound_def.input)
         end
@@ -44,11 +44,11 @@ minetest.register_on_mods_loaded(function()
     end
 end)
 
-if minetest.is_singleplayer() then
+if core.is_singleplayer() then
 	dofile(modpath .. "/src/commands.lua")
 end
 
-if minetest.get_modpath("mtt") and mtt.enabled then
+if core.get_modpath("mtt") and mtt.enabled then
     -- register tests
     dofile(modpath .. "/mtt.lua")
 end
