@@ -41,7 +41,7 @@ local function register(name, def)
             fixed = sdef[2],
         }
 
-        minetest.register_node(":" .. split[1] .. item_name, ndef)
+        core.register_node(":" .. split[1] .. item_name, ndef)
     end
 end
 
