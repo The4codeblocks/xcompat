@@ -88,18 +88,18 @@ local materials = {
     obsidian = "hades_core:obsidian",
 }
 
-if minetest.get_modpath("hades_bucket") then
+if core.get_modpath("hades_bucket") then
     materials["water_bucket"] = "hades_bucket:bucket_water"
     materials["empty_bucket"] = "hades_bucket:bucket_empty"
 end
-if minetest.get_modpath("hades_extraores") then
+if core.get_modpath("hades_extraores") then
     materials["silver_ingot"] = "hades_extraores:silver_ingot"
     materials["aluminum_ingot"] = "hades_extraores:aluminum_ingot"
 end
-if minetest.get_modpath("hades_default") then
+if core.get_modpath("hades_default") then
     materials.desert_sand = "hades_default:desert_sand"
 end
-if minetest.get_modpath("hades_technic") then
+if core.get_modpath("hades_technic") then
     materials.lead_ingot = "hades_technic:lead_ingot"
     materials.carbon_steel_ingot = "hades_technic:carbon_steel_ingot"
     materials.stainless_steel_ingot = "hades_technic:stainless_steel_ingot"

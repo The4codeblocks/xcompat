@@ -15,7 +15,7 @@ local function register(name, _)
     for _, type in pairs({"slab", "stair", "stair_inner", "stair_outer"}) do
 
 
-        minetest.register_alias(
+        core.register_alias(
             splitName[1] .. ":" .. type .. "_" .. sName,
             splitName[1] .. ":" .. sName .. "_" .. (flStairNameOverrides[type] or type)
         )

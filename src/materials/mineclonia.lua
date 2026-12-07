@@ -1,6 +1,6 @@
 --note this file handles mineclonia, mineclone2, and its rename voxelibre
 
-local mcl_dyes = minetest.get_modpath("mcl_dyes")
+local mcl_dyes = core.get_modpath("mcl_dyes")
 local mcl_dyes_name = mcl_dyes and "mcl_dyes" or "mcl_dye"
 
 local materials = {
@@ -75,7 +75,7 @@ local materials = {
     obsidian = "mcl_core:obsidian",
 }
 
-if minetest.get_modpath("mcl_redstone") then
+if core.get_modpath("mcl_redstone") then
     materials.mese = "mcl_redstone_torch:redstoneblock"
     materials.mese_crystal = "mcl_redstone:redstone"
     materials.mese_crystal_fragment = "mcl_core:iron_ingot"
@@ -85,7 +85,7 @@ else
     materials.mese_crystal_fragment = "mcl_core:iron_ingot"
 end
 
-if minetest.get_modpath("mcl_trees") then
+if core.get_modpath("mcl_trees") then
     materials.apple_leaves = "mcl_trees:leaves_oak"
     materials.apple_log = "mcl_trees:tree_oak"
     materials.apple_planks = "mcl_trees:wood_oak"
@@ -103,13 +103,13 @@ else
     materials.jungle_leaves = "mcl_core:jungleleaves"
 end
 
-if minetest.get_modpath("moreores") then
+if core.get_modpath("moreores") then
     materials.tin_ingot = "moreores:tin_ingot"
     materials.tin_block = "moreores:tin_block"
     materials.silver_ingot = "moreores:silver_ingot"
 end
 
-if minetest.get_modpath("technic") then
+if core.get_modpath("technic") then
     materials.lead_ingot = "technic:lead_ingot"
     materials.carbon_steel_ingot = "technic:carbon_steel_ingot"
     materials.stainless_steel_ingot = "technic:stainless_steel_ingot"
