@@ -19,6 +19,9 @@ for the supported materials and their names.
 Writing `xcompat.materials.steel_ingot` returns the string of whichever item
 would closest represent the `steel_ingot` material in the current game.
 
+`assert(xcompat.materials.steel_ingot)` also returns such a string, but also acts as a hard
+dependency on the `steel_ingot` material.
+
 The `/src/materials/mineclonia.lua` file shows what the keys of
 `xcompat.materials` resolve to when playing Mineclonia, such as
 `xcompat.materials.steel_ingot` resolving to `mcl_core:iron_ingot`, and
